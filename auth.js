@@ -1,17 +1,16 @@
-const fs = require("fs").promises;
 const path = require("path");
-const { authenticate } = require("@google-cloud/local-auth");
 const { google } = require("googleapis");
 
-const SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
+const SCOPES = ["https://www.googleapis.com/auth/spreadsheets"];
 
 async function authorize() {
-  const auth = await authenticate({
+  const auth = new google.auth.GoogleAuth({
+    keyFile: path.join(__dirname, "service-account.json"),
     scopes: SCOPES,
-    keyfilePath: path.join(__dirname, "credentials.json"),
   });
 
-  return auth;
+  const client = await auth.getClient();
+  return client;
 }
 
 module.exports = authorize;
